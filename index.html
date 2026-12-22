@@ -336,7 +336,7 @@ renderTasks();
 </section>
 
 <script>
-function setStudyDuration() {
+function setStudyDuration() { studySeconds = minutes * 60;
   const minutes = Number(document.getElementById("timerMinutes").value);
 
   if (minutes < 1 || minutes > 180 || !Number.isInteger(minutes)) {
