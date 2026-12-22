@@ -190,6 +190,7 @@ footer {
 </div>
 
 <script>
+  
 let tasks = [];
 
 try {
@@ -317,6 +318,12 @@ renderTasks();
 
   <div class="timer-display" id="studyClock">
     25:00
+  <input id="timerMinutes" type="number" min="1" max="180" value="25" placeholder="Minutes">
+
+<button onclick="setStudyDuration()">Set Time</button>  
+    <input id="timerMinutes" type="number" min="1" max="180" value="25" placeholder="Minutes">
+
+<button onclick="setStudyDuration()">Set Time</button>
   </div>
 
   <div class="timer-buttons">
@@ -329,7 +336,22 @@ renderTasks();
 </section>
 
 <script>
-let studySeconds = 25 * 60;
+function setStudyDuration() {
+  const minutes = Number(document.getElementById("timerMinutes").value);
+
+  if (minutes < 1 || minutes > 180 || !Number.isInteger(minutes)) {
+    alert("Please choose between 1 and 180 minutes!");
+    return;
+  }
+
+  pauseStudyTimer();
+  studySeconds = minutes * 60;
+  updateStudyClock();
+
+  document.getElementById("timerMessage").textContent = "Your timer is ready!";
+}
+
+studySeconds = Number(document.getElementById("timerMinutes").value) * 60;
 let studyInterval = null;
 
 function updateStudyClock() {
