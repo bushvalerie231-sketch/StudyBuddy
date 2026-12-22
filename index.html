@@ -336,7 +336,7 @@ renderTasks();
 </section>
 
 <script>
-function setStudyDuration() { studySeconds = minutes * 60;
+function setStudyDuration() {
   const minutes = Number(document.getElementById("timerMinutes").value);
 
   if (minutes < 1 || minutes > 180 || !Number.isInteger(minutes)) {
@@ -351,7 +351,7 @@ function setStudyDuration() { studySeconds = minutes * 60;
   document.getElementById("timerMessage").textContent = "Your timer is ready!";
 }
 
-studySeconds = Number(document.getElementById("timerMinutes").value) * 60;
+
 let studyInterval = null;
 
 function updateStudyClock() {
@@ -391,7 +391,7 @@ function pauseStudyTimer() {
 
 function resetStudyTimer() {
   pauseStudyTimer();
-  studySeconds = 25 * 60;
+  studySeconds = Number(document.getElementById("timerMinutes").value) * 60;
   updateStudyClock();
   document.getElementById("timerMessage").textContent =
     "Ready for another study session? 🌸";
