@@ -272,5 +272,107 @@ document.getElementById("homeworkForm")
 renderTasks();
 </script>
 <!-- StudyBuddy rebuild -->
+  <style>
+.focus-timer {
+  background: white;
+  border: 1px solid #efdce9;
+  border-radius: 20px;
+  padding: 25px;
+  margin: 30px 0;
+  text-align: center;
+  box-shadow: 0 4px 15px #eadbea;
+}
+
+.focus-timer h2 {
+  color: #b878a1;
+}
+
+.timer-display {
+  font-size: 55px;
+  font-weight: bold;
+  color: #b878a1;
+  margin: 20px;
+}
+
+.timer-buttons button {
+  background: #d9c5ed;
+  color: #51445b;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  margin: 5px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.timer-buttons button:hover {
+  background: #edcce2;
+}
+</style>
+
+<section class="focus-timer">
+  <h2>🌸 Study Focus Timer</h2>
+  <p>Take a deep breath. You've got this!</p>
+
+  <div class="timer-display" id="studyClock">
+    25:00
+  </div>
+
+  <div class="timer-buttons">
+    <button onclick="startStudyTimer()">▶ Start</button>
+    <button onclick="pauseStudyTimer()">⏸ Pause</button>
+    <button onclick="resetStudyTimer()">↻ Reset</button>
+  </div>
+
+  <p id="timerMessage">Ready to focus? 💗</p>
+</section>
+
+<script>
+let studySeconds = 25 * 60;
+let studyInterval = null;
+
+function updateStudyClock() {
+  let minutes = Math.floor(studySeconds / 60);
+  let seconds = studySeconds % 60;
+
+  document.getElementById("studyClock").textContent =
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
+}
+
+function startStudyTimer() {
+  if (studyInterval !== null) return;
+
+  document.getElementById("timerMessage").textContent =
+    "You're doing amazing! Keep focusing 🌷";
+
+  studyInterval = setInterval(() => {
+    if (studySeconds > 0) {
+      studySeconds--;
+      updateStudyClock();
+    } else {
+      pauseStudyTimer();
+      document.getElementById("timerMessage").textContent =
+        "You did it! Time for a break! 🎉";
+      alert("Amazing work! Your study session is complete! 💗");
+    }
+  }, 1000);
+}
+
+function pauseStudyTimer() {
+  clearInterval(studyInterval);
+  studyInterval = null;
+  document.getElementById("timerMessage").textContent =
+    "Timer paused. Take your time 💕";
+}
+
+function resetStudyTimer() {
+  pauseStudyTimer();
+  studySeconds = 25 * 60;
+  updateStudyClock();
+  document.getElementById("timerMessage").textContent =
+    "Ready for another study session? 🌸";
+}
+</script>
 </body>
 </html>
